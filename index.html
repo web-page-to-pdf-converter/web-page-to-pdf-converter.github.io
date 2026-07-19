@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Page to PDF Converter — You're all set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14100e;
+    --bg-panel: #1d1714;
+    --bg-panel-2: #241c18;
+    --line: #372c26;
+    --ink: #efe7dc;
+    --ink-muted: #a89a8c;
+    --accent: #e8543c;
+    --accent-soft: #e8543c22;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0;
+    padding:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body{
+    background-image:
+      radial-gradient(circle at 85% -10%, #e8543c18, transparent 45%),
+      radial-gradient(circle at -10% 40%, #e8543c0d, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  a{ color: inherit; }
+
+  header{
+    position: relative;
+    z-index: 2;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 24px 6vw;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+  }
+
+  .brand-mark{
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px -6px #e8543c66;
+    flex-shrink: 0;
+  }
+  .brand-mark img{ width:100%; height:100%; display:block; }
+
+  .brand-name{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+
+  nav{
+    display:flex;
+    gap: 32px;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  nav a{ text-decoration:none; transition: color .15s ease; }
+  nav a:hover{ color: var(--ink); }
+
+  main{
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3vh 6vw 12vh;
+  }
+
+  .hero{
+    text-align: center;
+    padding: 2vh 0 4vh;
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #e8543c33;
+    padding: 6px 12px;
+    border-radius: 100px;
+    margin-bottom: 18px;
+  }
+  .eyebrow .dot{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--accent);
+  }
+
+  h1{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4.6vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    margin: 0 auto 12px;
+    max-width: 16ch;
+  }
+
+  .sub{
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    max-width: 44ch;
+    margin: 0 auto;
+  }
+
+  .step{
+    margin-bottom: 30px;
+  }
+
+  .step-label{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .step-badge{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .step-label h2{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .shot{
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg-panel);
+    box-shadow: 0 40px 70px -30px #000000a0, 0 0 0 1px #00000040;
+  }
+  .shot img{
+    display:block;
+    width: 100%;
+    height: auto;
+  }
+
+  .connector{
+    width: 1px;
+    height: 34px;
+    background: linear-gradient(var(--line), transparent);
+    margin: 0 0 0 27px;
+  }
+
+  .shot-caption{
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin: 10px 2px 0;
+  }
+
+  .shot-group{
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  footer{
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 6vw 10vh;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+  }
+
+  .footer-note{
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .footer-note strong{ color: var(--ink); font-weight: 500; }
+
+  @media (max-width: 640px){
+    header{ padding: 18px 5vw; }
+    nav{ gap: 18px; font-size: 13px; }
+    main{ padding: 2vh 5vw 10vh; }
+    .hero{ padding: 1vh 0 3vh; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">
+      <img src="icon128.png" alt="Web Page to PDF Converter icon">
+    </div>
+    <span class="brand-name">Web Page to PDF</span>
+  </div>
+  <nav>
+   <a href="help.html">Help</a>
+    <a href="contact.html">Contact us</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="eyebrow"><span class="dot"></span> Installed successfully</span>
+    <h1>You're ready to turn any page into a PDF</h1>
+    <p class="sub">Three quick steps and the converter is one click away, every time you need it.</p>
+  </div>
+
+  <div class="step">
+    <div class="step-label">
+      <div class="step-badge">1</div>
+      <h2>Pin the extension for quick access</h2>
+    </div>
+    <div class="shot">
+      <img src="pin-extension.png" alt="Opening the Extensions menu and pinning Web Page to PDF Converter">
+    </div>
+  </div>
+
+  <div class="connector"></div>
+
+  <div class="step">
+    <div class="step-label">
+      <div class="step-badge">2</div>
+      <h2>Click the icon to open the converter</h2>
+    </div>
+    <div class="shot">
+      <img src="open-converter.png" alt="Clicking the pinned icon to open Web Page to PDF Converter">
+    </div>
+  </div>
+
+  <div class="connector"></div>
+
+  <div class="step">
+    <div class="step-label">
+      <div class="step-badge">3</div>
+      <h2>Convert the page</h2>
+    </div>
+    <div class="shot-group">
+      <div>
+        <div class="shot">
+          <img src="select-and-convert.png" alt="Selecting text on a page brings up a floating PDF button">
+        </div>
+        <p class="shot-caption">Select any text and a floating PDF button appears right next to it.</p>
+      </div>
+      <div>
+        <div class="shot">
+          <img src="quick-settings.png" alt="Quick settings panel with date, source and page format options">
+        </div>
+        <p class="shot-caption">Tap the gear icon for quick settings, then save.</p>
+      </div>
+      <div>
+        <div class="shot">
+          <img src="full-settings.png" alt="Full extension popup with all conversion options and a Save as PDF button">
+        </div>
+        <p class="shot-caption">Or open the full popup from the toolbar for all options — selected text or whole page, page format, and more.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-note">Need a hand? <strong><a href="contact.html">Contact us</a></strong> — we usually reply within a day.</div>
+  <div class="footer-note">Web Page to PDF Converter</div>
+</footer>
+
+</body>
+</html>

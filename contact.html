@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact us — Web Page to PDF Converter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14100e;
+    --bg-panel: #1d1714;
+    --bg-panel-2: #241c18;
+    --line: #372c26;
+    --ink: #efe7dc;
+    --ink-muted: #a89a8c;
+    --accent: #e8543c;
+    --accent-soft: #e8543c22;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0;
+    padding:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body{
+    background-image:
+      radial-gradient(circle at 85% -10%, #e8543c18, transparent 45%),
+      radial-gradient(circle at -10% 40%, #e8543c0d, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  a{ color: inherit; }
+
+  header{
+    position: relative;
+    z-index: 2;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 24px 6vw;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+  }
+
+  .brand-mark{
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px -6px #e8543c66;
+    flex-shrink: 0;
+  }
+  .brand-mark img{ width:100%; height:100%; display:block; }
+
+  .brand-name{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+
+  nav{
+    display:flex;
+    gap: 32px;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  nav a{ text-decoration:none; transition: color .15s ease; }
+  nav a:hover{ color: var(--ink); }
+
+  main{
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3vh 6vw 14vh;
+  }
+
+  h1{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4.6vw, 40px);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    margin: 4vh 0 32px;
+  }
+
+  .contact-card{
+    background: var(--bg-panel-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 36px 40px;
+    box-shadow: 0 30px 60px -30px #00000090;
+  }
+
+  .contact-row{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    font-size: 16px;
+  }
+
+  .contact-row .label{
+    color: var(--ink-muted);
+  }
+
+  .contact-row a{
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .contact-row a:hover{
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px){
+    header{ padding: 18px 5vw; }
+    nav{ gap: 18px; font-size: 13px; }
+    main{ padding: 2vh 5vw 12vh; }
+    .contact-card{ padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">
+      <img src="icon128.png" alt="Web Page to PDF Converter icon">
+    </div>
+    <span class="brand-name">Web Page to PDF</span>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="help.html">Help</a>
+    <a href="contact.html">Contact us</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Contact Us</h1>
+
+  <div class="contact-card">
+    <div class="contact-row">
+      <span class="label">E-mail:</span>
+      <a href="mailto:bonai.app@gmail.com">bonai.app@gmail.com</a>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>
